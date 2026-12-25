@@ -61,84 +61,93 @@
             color: #d1d5db;
         }
 
-        /* Responsive Grid Layout for 3 Cards */
         .container {
-            display: grid;
-            grid-template-columns: repeat(1, 1fr); /* Mobile: 1 column */
-            gap: 30px;
-            padding: 20px;
-            max-width: 1200px;
-            width: 100%;
-        }
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
 
-        /* Desktop: Exactly 3 columns */
-        @media (min-width: 900px) {
-            .container {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
+@media (min-width: 640px) {
+    .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
-        /* Glassmorphism Card Design */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 25px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+@media (min-width: 1024px) {
+    .container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
 
-        .glass-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 12px 40px 0 rgba(138, 43, 226, 0.4);
-        }
+.glass-card {
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-sizing: border-box;
+}
 
-        /* Uniform Image Sizing for all Cards */
-        .card-image {
-            width: 100%;
-            height: 200px; /* Fixed height ensures all cards match */
-            object-fit: cover; /* Prevents stretching */
-            border-radius: 12px;
-            margin-bottom: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background-color: rgba(255, 255, 255, 0.05);
-        }
+.glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(138, 43, 226, 0.35);
+}
 
-        .glass-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            color: #e0e7ff;
-        }
+.card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.05);
+    display: block;
+}
 
-        .glass-card p {
-            font-size: 0.95rem;
-            color: #9ca3af;
-            line-height: 1.5;
-            margin-bottom: 20px;
-            flex-grow: 1; /* Pushes button to bottom */
-        }
+.glass-card h3 {
+    font-size: 1.35rem;
+    margin: 0 0 10px;
+    color: #e0e7ff;
+    overflow-wrap: anywhere;
+}
 
-        .btn {
-            display: inline-block;
-            padding: 12px 20px;
-            background: linear-gradient(45deg, #6366f1, #8b5cf6);
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: opacity 0.3s;
-            width: 100%; /* Full width button inside card */
-        }
+.glass-card p {
+    font-size: 0.95rem;
+    color: #9ca3af;
+    line-height: 1.5;
+    margin: 0 0 20px;
+    flex-grow: 1;
+    overflow-wrap: anywhere;
+}
 
-        .btn:hover {
-            opacity: 0.8;
-        }
+.btn {
+    display: block;
+    padding: 12px 20px;
+    background: linear-gradient(45deg, #6366f1, #8b5cf6);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: opacity 0.25s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
 
         footer {
             margin-top: auto;
